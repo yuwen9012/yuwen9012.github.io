@@ -8,22 +8,22 @@
 :root {
   color-scheme: light;
 
-  /* Neutrals — warm paper + violet ink (palette C1) */
-  --bg:            #FAF8F5;
-  --surface:       #FFFFFF;
-  --surface-sunk:  #F1EEFA;
-  --ink:           #1A1726;
-  --ink-strong:    #0E0C16;
-  --muted:         #4A4658;
-  --muted-soft:    #5F5A70;
-  --border:        #E7E3F0;
-  --border-strong: #B9B2D0;
+  /* Neutrals — warm paper + warm charcoal (palette: terracotta & sage) */
+  --bg:            #F5F0E8;
+  --surface:       #FBF8F2;
+  --surface-sunk:  #EDE5D8;
+  --ink:           #2B2622;
+  --ink-strong:    #1A1613;
+  --muted:         #5A5149;
+  --muted-soft:    #6E655C;
+  --border:        #E3D9CA;
+  --border-strong: #BFAE98;
 
-  /* Accent — electric violet */
-  --accent:        #5B3DF5;
-  --accent-hover:  #4527D9;
-  --accent-wash:   #F0EDFF;
-  --accent-line:   #D6CEFF;
+  /* Accent — terracotta */
+  --accent:        #A64A28;
+  --accent-hover:  #8A3C1F;
+  --accent-wash:   #F6E6DC;
+  --accent-line:   #E7C3B0;
   --on-accent:     #FFFFFF;
 
   /* Typography */
@@ -54,39 +54,39 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg:            #100E17;
-    --surface:       #1A1724;
-    --surface-sunk:  #0B0A10;
-    --ink:           #EEEBF7;
+    --bg:            #1E1A17;
+    --surface:       #27221E;
+    --surface-sunk:  #171411;
+    --ink:           #EFE8DD;
     --ink-strong:    #FFFFFF;
-    --muted:         #C3BED3;
-    --muted-soft:    #A6A0B8;
-    --border:        #2A2638;
-    --border-strong: #4A4460;
-    --accent:        #A99BFF;
-    --accent-hover:  #C2B8FF;
-    --accent-wash:   #1F1B2E;
-    --accent-line:   #3E3566;
-    --on-accent:     #100E17;
+    --muted:         #CFC5B8;
+    --muted-soft:    #B3A99C;
+    --border:        #3A332D;
+    --border-strong: #5E544A;
+    --accent:        #E39A73;
+    --accent-hover:  #EDB394;
+    --accent-wash:   #2C2520;
+    --accent-line:   #5A4236;
+    --on-accent:     #1E1A17;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:            #100E17;
-  --surface:       #1A1724;
-  --surface-sunk:  #0B0A10;
-  --ink:           #EEEBF7;
+  --bg:            #1E1A17;
+  --surface:       #27221E;
+  --surface-sunk:  #171411;
+  --ink:           #EFE8DD;
   --ink-strong:    #FFFFFF;
-  --muted:         #C3BED3;
-  --muted-soft:    #A6A0B8;
-  --border:        #2A2638;
-  --border-strong: #4A4460;
-  --accent:        #A99BFF;
-  --accent-hover:  #C2B8FF;
-  --accent-wash:   #1F1B2E;
-  --accent-line:   #3E3566;
-  --on-accent:     #100E17;
+  --muted:         #CFC5B8;
+  --muted-soft:    #B3A99C;
+  --border:        #3A332D;
+  --border-strong: #5E544A;
+  --accent:        #E39A73;
+  --accent-hover:  #EDB394;
+  --accent-wash:   #2C2520;
+  --accent-line:   #5A4236;
+  --on-accent:     #1E1A17;
 }
 
 /* ---------- 2. Reset ---------- */
@@ -227,14 +227,14 @@ p + p { margin-top: var(--s-3); }
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--ink-strong);
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--ink-strong);
+  color: var(--bg);
   cursor: pointer;
   transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
 }
-.btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 .btn--ghost { background: transparent; color: var(--ink-strong); border-color: var(--border-strong); }
 .btn--ghost:hover { background: var(--accent-wash); border-color: var(--accent); color: var(--accent); }
@@ -1004,7 +1004,7 @@ body, .display, .project-item__title, .next-case__title { overflow-wrap: break-w
 .btn { transition: background-color 200ms var(--ease), color 200ms var(--ease),
                    border-color 200ms var(--ease), transform 200ms var(--ease),
                    box-shadow 200ms var(--ease); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -12px var(--accent); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -10px rgb(0 0 0 / 0.4); }
 .btn--ghost:hover { box-shadow: none; }
 .btn:active { transform: translateY(0); box-shadow: none; }
 
@@ -1213,20 +1213,20 @@ body, .display, .project-item__title, .next-case__title { overflow-wrap: break-w
    buttons and hover states invert themselves — every rule already reads from
    var(). Both token sets were validated against their own ground. */
 main > section.section:nth-of-type(even) {
-  --bg:            #16131F;
-  --surface:       #201C2C;
-  --surface-sunk:  #0F0D16;
-  --ink:           #F4F2FA;
+  --bg:            #2F3A33;
+  --surface:       #38453D;
+  --surface-sunk:  #26302A;
+  --ink:           #F3EEE4;
   --ink-strong:    #FFFFFF;
-  --muted:         #C9C4D8;
-  --muted-soft:    #ADA7C0;
-  --border:        #2E2940;
-  --border-strong: #4A4460;
-  --accent:        #C6F432;
-  --accent-hover:  #D8FF6A;
-  --accent-wash:   #232030;
-  --accent-line:   #4D5A1E;
-  --on-accent:     #16131F;
+  --muted:         #D2D6CC;
+  --muted-soft:    #B9C0B4;
+  --border:        #45524A;
+  --border-strong: #6D7D72;
+  --accent:        #E9B48A;
+  --accent-hover:  #F2C9A6;
+  --accent-wash:   #36423A;
+  --accent-line:   #6A5E4E;
+  --on-accent:     #2B2622;
   --series-1:      #B8842C;
   --series-2:      #3B95BD;
   background: var(--bg);
@@ -1239,20 +1239,20 @@ main > section.section + section.section { border-top: 0; }
    light-mode section stranded in a dark page. */
 :root[data-theme="dark"] main > section.section:nth-of-type(even),
 :root:not([data-theme="light"]) main > section.section:nth-of-type(even) {
-  --bg:            #1A1724;
-  --surface:       #231F30;
-  --surface-sunk:  #120F1A;
-  --ink:           #F4F2FA;
+  --bg:            #243029;
+  --surface:       #2C3931;
+  --surface-sunk:  #1C2520;
+  --ink:           #F3EEE4;
   --ink-strong:    #FFFFFF;
-  --muted:         #C9C4D8;
-  --muted-soft:    #ADA7C0;
-  --border:        #2E2940;
-  --border-strong: #4A4460;
-  --accent:        #C6F432;
-  --accent-hover:  #D8FF6A;
-  --accent-wash:   #25222F;
-  --accent-line:   #4D5A1E;
-  --on-accent:     #16131F;
+  --muted:         #D2D6CC;
+  --muted-soft:    #B9C0B4;
+  --border:        #3A473F;
+  --border-strong: #6D7D72;
+  --accent:        #E9B48A;
+  --accent-hover:  #F2C9A6;
+  --accent-wash:   #2E3B33;
+  --accent-line:   #6A5E4E;
+  --on-accent:     #2B2622;
 }
 
 /* ---------- 18. Geometry and hover ---------- */
@@ -1320,22 +1320,14 @@ main > section.section::after {
   .capability:hover::after { transform: none; }
 }
 
-/* ---------- 18b. Playful shapes (palette C1) ---------- */
-/* Pills for small controls, soft corners for cards, and a violet gradient
-   on the home headline. */
+/* ---------- 18b. Soft shapes ---------- */
+/* Pills for small controls and gently rounded cards — flat colour only,
+   no gradients or glows. */
 .tag, .todo, .lang-switch, .theme-toggle { border-radius: 999px; }
-.decision, .figure, .shot, .factsheet, .lightbox { border-radius: 16px; }
-
-.hero__title {
-  background: linear-gradient(100deg, var(--ink-strong) 45%, var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+.decision, .figure, .shot, .factsheet, .lightbox { border-radius: 10px; }
 
 /* ---------- 19. Print ---------- */
 @media print {
-  .hero__title { background: none; color: #000; }
   .site-header, .next-case, .site-footer, .hero__actions, .todo { display: none; }
   .chart__tip { display: none; }
   .chart__table[open] summary { display: none; }
